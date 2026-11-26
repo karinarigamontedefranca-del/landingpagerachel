@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
 <style>
 @font-face { font-family: 'Gallient'; src: url('assets/fonts/Gallient.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'Brittany'; src: url('assets/fonts/BrittanySignature.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Brittany'; src: url('assets/fonts/BrittanyRP.ttf') format('truetype'); font-display: swap; }
 
 /* Base clara e discreta: papel + faixas em tom nude bem suave para demarcar, marrom só em um momento e no rodapé.
    Sem rosa. Títulos Gallient, assinatura Brittany, texto Montserrat. */
@@ -100,9 +100,6 @@ b, strong { font-weight: 600; }
 .tl::after { content: ""; position: absolute; left: 50%; top: -.14em; width: .36em; height: .085em; transform: translateX(-50%); background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M2 8 C8 0 14 0 20 5 S32 10 38 2' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M2 8 C8 0 14 0 20 5 S32 10 38 2' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-/* a Brittany não tem acentos: o acento é desenhado por cima da letra */
-.ac { position: relative; display: inline-block; }
-.ac::after { content: ""; position: absolute; left: 50%; bottom: .72em; width: .08em; height: .25em; background: currentColor; border-radius: 1em; transform: translateX(10%) rotate(42deg); transform-origin: bottom; }
 .lead { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.7; font-weight: 300; max-width: 60ch; }
 .muted { color: var(--muted); }
 .dark .muted { color: var(--muted-d); }
@@ -210,6 +207,16 @@ b, strong { font-weight: 600; }
 .hl-card .proof { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; letter-spacing: .08em; color: var(--brown); font-weight: 500; }
 @media (max-width: 1100px) { .hl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .hl-grid { grid-template-columns: 1fr; } }
+
+/* ---------- highlights (logo após o hero) ---------- */
+.hl3-band { padding-block: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); }
+.hl3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
+.hl3 > div { border-left: 1px solid var(--caramel); padding-left: 24px; }
+.hl3 h3 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; text-transform: uppercase; color: var(--brown); }
+.hl3 p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
+@media (max-width: 860px) { .hl3 { grid-template-columns: 1fr; } }
+.res-quote .script { font-size: 1.25em; line-height: 1; padding: 0 .1em 0 .3em; }
+.res-quote { line-height: 1.45; max-width: 24em; margin-inline: auto; }
 
 /* ---------- frase com monograma ---------- */
 .phrase { text-align: center; padding-block: clamp(70px, 9vw, 120px); }
@@ -414,7 +421,7 @@ b, strong { font-weight: 600; }
 .contact-photo { aspect-ratio: 4 / 5; overflow: hidden; }
 .contact-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
 .contact-body { min-width: 0; }
-.contact-body .h2 { font-size: clamp(40px, 5.2vw, 74px); }
+.contact-body .h2 { font-size: clamp(34px, 3.9vw, 58px); }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 34px; }
 .form .full { grid-column: 1 / -1; }
 .field { display: grid; gap: 6px; }
@@ -554,7 +561,7 @@ b, strong { font-weight: 600; }
           <span class="ln"><span>dos <em>posicionados</em></span></span>
         </h1>
         <span class="script sig">com Rachel Patrocínio</span>
-        <p class="lead"><b>Soluções integradas para a sua marca.</b> Eu monto a estratégia da sua marca para você vender mais e melhor: posicionamento, comunicação, experiência do cliente e time comercial trabalhando na mesma direção.</p>
+        <p class="lead"><b>Soluções integradas para marcas que buscam diferenciação, relevância e crescimento.</b> Integro posicionamento, comunicação, experiência do cliente e estratégia comercial para potencializar a percepção de valor da sua marca e impulsionar os resultados do seu negócio.</p>
         <div class="hero-cta">
           <a class="btn" href="#contato">Agendar uma conversa <span class="arr">→</span></a>
           <a class="btn ghost" href="#power-brand">Mentoria Power Brand</a>
@@ -573,6 +580,17 @@ b, strong { font-weight: 600; }
   </div>
 </section>
 
+<!-- HIGHLIGHTS -->
+<section class="hl3-band" aria-label="Diferenciais">
+  <div class="wrap">
+    <div class="hl3">
+      <div class="rv"><h3>Branding além do digital</h3><p>Uma visão 360 que integra os pontos de contato da marca para fortalecer sua competitividade e percepção de valor.</p></div>
+      <div class="rv" style="--d:.08s"><h3>Criatividade como diferencial competitivo</h3><p>Um olhar fora do convencional para identificar oportunidades e desenvolver soluções estratégicas singulares.</p></div>
+      <div class="rv" style="--d:.16s"><h3>Marcas que constroem significado</h3><p>Estratégias que conectam pessoas, fortalecem relacionamentos e transformam relevância em valor de negócio.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- SOBRE -->
 <section class="band tone" id="sobre">
   <div class="wrap">
@@ -582,9 +600,10 @@ b, strong { font-weight: 600; }
         <p class="eyebrow rv">Sobre</p>
         <p class="hello rv">Muito prazer,</p>
         <span class="script rv">Rachel Patrocínio</span>
-        <p class="rv">Venho do mercado corporativo. Foram mais de 25 anos em grandes empresas, inclusive multinacionais, à frente de estratégia comercial, marketing, relacionamento e equipes de venda nos setores de serviços e varejo.</p>
-        <p class="rv">Com esse repertório, construí uma <b>consultoria boutique</b> para entregar ao cliente tudo o que eu sei que funciona: olhar detalhista, leitura de cenário, muita experiência e um atendimento extremamente personalizado. Porque cada negócio é um universo.</p>
-        <p class="about-punch rv">Eu monto a estratégia da sua marca e faço você vender mais e melhor.</p>
+        <p class="rv">Sou graduada em Administração de Empresas, com especializações em Gestão de Pessoas e Pedagogia Empresarial, e Mestre em Marketing. Atuo há mais de 25 anos no mercado corporativo, inclusive em multinacionais, à frente de estratégia comercial, marketing, relacionamento e equipes de venda nos setores de serviços e varejo.</p>
+        <p class="rv">Sou especialista em <b>branding 360</b>, posicionamento digital de marcas, construção da jornada do cliente e treinamento de equipes de venda para alta performance. Realizo palestras em eventos de projeção nacional e sou reconhecida pela capacidade de inovação e conexão: uso criatividade e estratégia para transformar marcas e negócios, com foco na entrega de resultados.</p>
+        <p class="rv">Com esse repertório, construí uma <b>consultoria boutique</b> que entrega soluções personalizadas para os mais diversos negócios: olhar detalhista, leitura de cenário, experiência de mercado e um atendimento extremamente personalizado. Porque cada negócio é um universo.</p>
+        <p class="about-punch rv">Desenvolvo estratégias personalizadas para a sua marca e potencializo a performance comercial do seu negócio.</p>
         <ul class="creds rv">
           <li>Estrategista de marcas</li><li>Mestre em Marketing</li><li>Professora de MBA</li><li>Host TEDxBeloHorizonte</li><li>Palestrante RD Station, Sebrae e CDL</li>
         </ul>
@@ -609,7 +628,7 @@ b, strong { font-weight: 600; }
       <div>
         <p class="eyebrow rv">Em vídeo</p>
         <h3 class="rv">Conheça mais<br>sobre a Rachel</h3>
-        <p class="muted rv" style="max-width:52ch;margin-top:18px">Em poucos minutos, ela conta como trabalha e por que cada marca precisa de uma estratégia própria. Aperte o play para assistir.</p>
+        <p class="muted rv" style="max-width:52ch;margin-top:18px">Em poucos minutos, conheça os diferenciais que tornam a atuação da Rachel singular e descubra como seu olhar estratégico, criativo e fora do convencional se traduz em soluções personalizadas para marcas que buscam diferenciação e relevância no mercado.</p>
         <div class="mvv mvv-in">
       <div class="rv"><h3>Missão</h3><p>Impulsionar pessoas, marcas e negócios rumo a caminhos que levam ao sucesso e à alta performance empresarial.</p></div>
       <div class="rv" style="--d:.1s"><h3>Visão</h3><p>Transmitir a essência de cada empresário no DNA da sua marca, possibilitando conexões significativas com os seus clientes.</p></div>
@@ -643,19 +662,19 @@ b, strong { font-weight: 600; }
     <div class="head-row">
       <div>
         <p class="eyebrow rv">Resultados</p>
-        <h2 class="display h2 rv">Estratégia que<br>vira faturamento</h2>
+        <h2 class="display h2 rv">Estratégia que<br>impulsiona receita</h2>
       </div>
       <p class="muted rv" style="max-width:42ch;margin:0">Impacto real em posicionamento, penetração de mercado e faturamento. Alguns resultados, preservando a identidade de quem colocou a estratégia em prática.</p>
     </div>
     <div class="res-grid">
       <article class="res rv"><div class="big">17 <i>→</i> 30<small>+</small></div><h3>carros vendidos por mês</h3><p>Concessionária de veículos premium, com ticket médio de R$ 400 mil. Treinamento do time, processo comercial e experiência do cliente.</p></article>
       <article class="res rv" style="--d:.06s"><div class="big">Lotada</div><h3>a agenda de uma clínica médica</h3><p>Uma médica com a agenda vazia e receio de cobrar pelo próprio valor. Com posicionamento e conteúdo, hoje não tem horário livre.</p></article>
-      <article class="res rv" style="--d:.12s"><div class="big">R$ 10 mil</div><h3>por mês, só em comissão</h3><p>Uma profissional subaproveitada na operação foi reposicionada para vendas. A comissão dá a medida do faturamento que ela gera.</p></article>
+      <article class="res rv" style="--d:.12s"><div class="big">R$ 10 mil</div><h3>por mês, só em comissão</h3><p>Uma profissional com potencial pouco explorado na operação foi direcionada estrategicamente para a área comercial. O volume de comissões conquistadas evidencia sua contribuição para a geração de receita do negócio.</p></article>
       <article class="res rv"><div class="big">R$ 200 mil</div><h3>em uma única peça</h3><p>Uma joalheria que não conseguia vender passou a comercializar colares de R$ 100 mil a R$ 200 mil.</p></article>
       <article class="res rv" style="--d:.06s"><div class="big">71 <i>→</i> 511</div><h3>alunos em um ano</h3><p>Unidade de uma rede de escolas de idiomas que ia fechar. O modelo foi levado para outras 15 escolas, com implantação de franquias.</p></article>
       <article class="res rv" style="--d:.12s"><div class="big">1.300<small>+</small></div><h3>alunos no curso coordenado</h3><p>Na coordenação do curso de Administração, a turma única por semestre virou cinco turmas no período da noite, com 40 professores.</p></article>
     </div>
-    <p class="res-quote rv">Uma reunião com a Rachel muda o negócio.</p>
+    <p class="res-quote rv">Uma reunião com a Rachel <span class="script">transforma</span> a forma de pensar o seu negócio.</p>
   </div>
 </section>
 
@@ -668,7 +687,7 @@ b, strong { font-weight: 600; }
         <h2 class="display h2 rv">Soluções integradas</h2>
         <span class="script rv">para a sua marca</span>
       </div>
-      <p class="muted rv" style="max-width:40ch;margin:0">Não é só mentoria, nem só conteúdo. É a estratégia completa da sua marca, sob medida, com cada frente puxando para o mesmo resultado: vender mais e melhor.</p>
+      <p class="muted rv" style="max-width:40ch;margin:0">Não é só mentoria, nem só conteúdo. É a estratégia completa da sua marca, sob medida, com cada frente estrategicamente integrada para potencializar resultados.</p>
     </div>
     <ol class="sol-grid">
       <li class="rv"><span class="k">01</span><h3>Posicionamento</h3><p>Clareza do que a marca é, para quem fala e por que deve ser escolhida.</p></li>
@@ -737,7 +756,7 @@ b, strong { font-weight: 600; }
         <h2 class="display h2 rv">Cada negócio</h2>
         <span class="script rv">é um universo</span>
       </div>
-      <p class="muted rv" style="max-width:38ch;margin:0">Seis formatos para entregar as soluções integradas no tamanho certo para o seu momento. Escolha um para ver como funciona.</p>
+      <p class="muted rv" style="max-width:38ch;margin:0">Seis formatos de soluções estratégicas para diferentes desafios de negócio. Escolha um para ver como funciona.</p>
     </div>
 
     <div class="svc">
@@ -828,7 +847,7 @@ b, strong { font-weight: 600; }
           <div class="pbody">
             <p class="tag">Para empresas e eventos</p>
             <h3>Palestras</h3>
-            <p>Palestras desenvolvidas <b>sob medida</b> nas temáticas de branding, vendas, experiência do cliente e humanização de marcas, planejadas de acordo com os desafios do seu público. O público sai com estratégia na mão, energizado e motivado para colocar em prática.</p>
+            <p>Palestras desenvolvidas <b>sob medida</b> nas temáticas de branding, vendas, experiência do cliente e humanização de marcas, planejadas de acordo com os desafios do seu público. Direcionamentos estratégicos para aplicação imediata.</p>
             <ol class="steps">
               <li><span class="k">01</span><div><b>Reunião de briefing</b><span>Alinhamento da pauta, do público e dos objetivos estratégicos.</span></div></li>
               <li><span class="k">02</span><div><b>Conteúdo personalizado</b><span>Tema construído a partir da essência da marca e do momento da empresa.</span></div></li>
@@ -864,12 +883,12 @@ b, strong { font-weight: 600; }
     <ul class="stages-list rv">
       <li>Digital Leaders · RD Station</li><li>Sebrae</li><li>CDL BH</li><li>Sicoob</li><li>SindConfecções</li><li>Minas Trend</li><li>Host do TEDxBeloHorizonte</li>
     </ul>
-    <p class="muted rv" style="max-width:62ch;margin-top:22px">Palestras sob medida em branding, vendas e experiência do cliente. Conteúdo que resolve, com o público saindo energizado e com estratégia para aplicar no dia seguinte.</p>
+    <p class="muted rv" style="max-width:62ch;margin-top:22px">Palestras sob medida em branding, vendas e experiência do cliente. Conhecimento que impulsiona negócios, com o público saindo energizado e com estratégia para aplicar no dia seguinte.</p>
 
     <div class="acao">
       <div>
         <p class="eyebrow rv">Em ação</p>
-        <h3 class="rv">Trechos de<br>palestras e conversas</h3>
+        <h3 class="rv">Trechos de<br>palestras e podcasts</h3>
         <p class="muted rv" style="margin-top:18px;max-width:40ch">Aperte o play para assistir. Para levar a Rachel ao seu evento, fale com a equipe.</p>
         <a class="btn ghost rv" data-wa="Palestras" href="#contato" style="margin-top:24px">Solicitar proposta <span class="arr">→</span></a>
       </div>
@@ -948,7 +967,7 @@ b, strong { font-weight: 600; }
       <div class="contact-photo rv-img"><img src="assets/img/contato-junior.jpg" alt="Retrato de Rachel Patrocínio sorrindo, de blazer preto, em estúdio" loading="lazy" style="object-position:50% 18%"></div>
       <div class="contact-body">
         <p class="eyebrow rv">Contato</p>
-        <h2 class="display rv h2">Uma conversa pode<br>mudar o seu negócio</h2>
+        <h2 class="display rv h2">Grandes transformações começam com uma conversa estratégica</h2>
         <p class="muted rv" style="margin-top:16px;max-width:52ch">Conte um pouco sobre o seu momento. A mensagem abre direto no WhatsApp da Rachel, já preenchida.</p>
         <form class="form" id="form" novalidate>
           <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
@@ -1020,11 +1039,6 @@ b, strong { font-weight: 600; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var WA = 'https://wa.me/5531991588575?text=';
 
-  // a fonte Brittany não tem acentos: marca as letras acentuadas para o acento ser desenhado por CSS
-  var map = { 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u' };
-  document.querySelectorAll('.script').forEach(function (el) {
-    el.innerHTML = el.innerHTML.replace(/[áéíóú]/g, function (c) { return '<span class="ac">' + map[c] + '</span>'; });
-  });
 
   // til do Õ nos títulos em Gallient caixa-alta
   document.querySelectorAll('.display, .svc-list .nm, .pbody h3, .stage figcaption b, .mvv h3, .post h3, .about-punch, .huge, .about-video h3, .acao h3, .res .big').forEach(function (el) {
