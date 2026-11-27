@@ -156,7 +156,7 @@ b, strong { font-weight: 600; }
 .hero-copy { min-width: 0; padding-block: 20px 40px; }
 .hero h1 { font-size: min(4.5vw, 70px); margin-top: 26px; line-height: 1.02; }
 .hero h1 .ln { display: block; overflow: hidden; padding-top: .14em; margin-top: -.14em; }
-.hero h1 .ln > span { display: inline-block; }
+.hero h1 .ln > span { display: inline-block; white-space: nowrap; }
 .hero h1 em { font-style: normal; color: var(--caramel); }
 .hero .sig { font-size: clamp(40px, 4.6vw, 66px); margin-top: 12px; display: block; }
 .hero .lead { margin-top: 24px; color: var(--muted); }
@@ -179,6 +179,7 @@ b, strong { font-weight: 600; }
 .stat:last-child { border-right: 0; }
 .stat .n { font-family: var(--f-display); font-size: clamp(50px, 5.6vw, 78px); line-height: 1; color: var(--brown); font-variant-numeric: tabular-nums; }
 .stat .n small { font-size: .5em; vertical-align: top; margin-left: 4px; color: var(--caramel); }
+.stat .n small:first-child, .res .big small:first-child { margin: 0 3px 0 0; }
 .stat p { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 26ch; }
 @media (max-width: 820px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -480,13 +481,14 @@ b, strong { font-weight: 600; }
 }
 
 /* ---------- v3: reunião com a Rachel ---------- */
-.hero h1 { font-size: min(5.6vw, 88px); }
+.hero-copy { container-type: inline-size; }
+.hero h1 { font-size: min(9.6cqi, 80px); }
 .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 44px; }
 .hero-stats .stat { padding-top: 24px; }
 .hero-stats .stat .n { font-size: clamp(40px, 4vw, 58px); }
 .hero-stats .stat p { font-size: 13px; }
 @media (max-width: 820px) { .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero-stats .stat, .hero-stats .stat:nth-child(even) { padding: 20px 10px 0 0; border-bottom: 0; border-right: 1px solid var(--line); } .hero-stats .stat + .stat { padding-left: 10px; } .hero-stats .stat:last-child { border-right: 0; } .hero-stats .stat .n { font-size: 34px; } .hero-stats .stat p { font-size: 12px; } }
-@media (max-width: 860px) { .hero h1 { font-size: 11.6vw; } }
+@media (max-width: 860px) { .hero h1 { font-size: 9.6cqi; } }
 .about-punch { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; color: var(--brown); margin-top: 26px; max-width: 26ch; }
 .trajeto { margin-top: clamp(60px, 7vw, 96px); }
 .tj-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
@@ -557,10 +559,10 @@ b, strong { font-weight: 600; }
       <div class="hero-copy">
         <p class="eyebrow">Estratégia e Branding · Branding 360</p>
         <h1 class="display">
-          <span class="ln"><span>O mercado é</span></span>
-          <span class="ln"><span>dos <em>posicionados</em></span></span>
+          <span class="ln"><span>“O mercado é</span></span>
+          <span class="ln"><span>dos <em>posicionados</em>”</span></span>
         </h1>
-        <span class="script sig">com Rachel Patrocínio</span>
+        <span class="script sig">Rachel Patrocínio</span>
         <p class="lead"><b>Soluções integradas para marcas que buscam diferenciação, relevância e crescimento.</b> Integro posicionamento, comunicação, experiência do cliente e estratégia comercial para potencializar a percepção de valor da sua marca e impulsionar os resultados do seu negócio.</p>
         <div class="hero-cta">
           <a class="btn" href="#contato">Agendar uma conversa <span class="arr">→</span></a>
@@ -569,7 +571,7 @@ b, strong { font-weight: 600; }
         <div class="hero-stats stats">
           <div class="stat"><div class="n"><span data-count="25">25</span><small>+</small></div><p>anos no mercado corporativo</p></div>
           <div class="stat"><div class="n"><span data-count="300">300</span><small>+</small></div><p>marcas e negócios atendidos</p></div>
-          <div class="stat"><div class="n">Host</div><p>do TEDxBeloHorizonte</p></div>
+          <div class="stat"><div class="n"><small>+</small><span data-count="500">500</span></div><p>alunos de masterclass</p></div>
         </div>
       </div>
       <figure class="hero-photo" style="margin:0">
@@ -595,7 +597,7 @@ b, strong { font-weight: 600; }
 <section class="band tone" id="sobre">
   <div class="wrap">
     <div class="about">
-      <div class="about-photo rv-img"><img src="assets/img/sobre-junior.jpg" alt="Rachel Patrocínio de blazer preto com botões dourados, em pé, em estúdio" loading="lazy" width="1200" height="1800" style="object-position:50% 20%"></div>
+      <div class="about-photo rv-img"><img src="assets/img/sobre-rp9.jpg" alt="Rachel Patrocínio de blazer preto e calça branca, sentada em uma banqueta, em estúdio" loading="lazy" width="1200" height="1500"></div>
       <div class="about-text">
         <p class="eyebrow rv">Sobre</p>
         <p class="hello rv">Muito prazer,</p>
@@ -651,7 +653,7 @@ b, strong { font-weight: 600; }
       <p class="muted rv" style="max-width:42ch;margin:0">Corporações, instituições, redes de varejo, indústrias, clínicas, escritórios e marcas pessoais atendidas em assessoria, mentoria, treinamentos e palestras.</p>
     </div>
     <div class="logos collapsed" id="logos" aria-label="Logos de clientes e parceiros"></div>
-    <div class="more"><button class="btn ghost" type="button" id="moreLogos" aria-controls="logos" aria-expanded="false">Ver todas as 167 marcas <span class="arr">↓</span></button></div>
+    <div class="more"><button class="btn ghost" type="button" id="moreLogos" aria-controls="logos" aria-expanded="false">Veja mais marcas aqui <span class="arr">↓</span></button></div>
     <p class="logos-note">Muitas outras marcas e marcas pessoais atendidas não aparecem aqui por confidencialidade.</p>
   </div>
 </section>
@@ -667,12 +669,15 @@ b, strong { font-weight: 600; }
       <p class="muted rv" style="max-width:42ch;margin:0">Impacto real em posicionamento, penetração de mercado e faturamento. Alguns resultados, preservando a identidade de quem colocou a estratégia em prática.</p>
     </div>
     <div class="res-grid">
-      <article class="res rv"><div class="big">17 <i>→</i> 30<small>+</small></div><h3>carros vendidos por mês</h3><p>Concessionária de veículos premium, com ticket médio de R$ 400 mil. Treinamento do time, processo comercial e experiência do cliente.</p></article>
+      <article class="res rv"><div class="big">17 <i>→</i> 30<small>+</small></div><h3>carros vendidos por mês</h3><p>Concessionária de veículos premium, com ticket médio de R$ 300 mil. Treinamento do time, processo comercial e experiência do cliente.</p></article>
       <article class="res rv" style="--d:.06s"><div class="big">Lotada</div><h3>a agenda de uma clínica médica</h3><p>Uma médica com a agenda vazia e receio de cobrar pelo próprio valor. Com posicionamento e conteúdo, hoje não tem horário livre.</p></article>
       <article class="res rv" style="--d:.12s"><div class="big">R$ 10 mil</div><h3>por mês, só em comissão</h3><p>Uma profissional com potencial pouco explorado na operação foi direcionada estrategicamente para a área comercial. O volume de comissões conquistadas evidencia sua contribuição para a geração de receita do negócio.</p></article>
-      <article class="res rv"><div class="big">R$ 200 mil</div><h3>em uma única peça</h3><p>Uma joalheria que não conseguia vender passou a comercializar colares de R$ 100 mil a R$ 200 mil.</p></article>
+      <article class="res rv"><div class="big">R$ 200 mil</div><h3>em uma única peça</h3><p>Uma joalheria com pouca aderência de mercado passou a vender peças acima de R$ 100 mil.</p></article>
       <article class="res rv" style="--d:.06s"><div class="big">71 <i>→</i> 511</div><h3>alunos em um ano</h3><p>Unidade de uma rede de escolas de idiomas que ia fechar. O modelo foi levado para outras 15 escolas, com implantação de franquias.</p></article>
-      <article class="res rv" style="--d:.12s"><div class="big">1.300<small>+</small></div><h3>alunos no curso coordenado</h3><p>Na coordenação do curso de Administração, a turma única por semestre virou cinco turmas no período da noite, com 40 professores.</p></article>
+      <article class="res rv" style="--d:.12s"><div class="big">30 <i>→</i> 200<small>+</small></div><h3>alunos matriculados</h3><p>Uma hípica, depois do reposicionamento de marca, passou de 30 para mais de 200 alunos e precisou adquirir novos cavalos para atender à demanda.</p></article>
+      <article class="res rv"><div class="big">1 milhão<small>+</small></div><h3>de visualizações orgânicas</h3><p>Uma médica ultrapassou um milhão de visualizações em conteúdos orgânicos depois do posicionamento estratégico da marca.</p></article>
+      <article class="res rv" style="--d:.06s"><div class="big"><small>+</small>400%</div><h3>em vendas</h3><p>Uma marca de colchões aumentou as vendas em 400% após a reestruturação do WhatsApp Business e a construção da linha de conteúdo nas redes sociais.</p></article>
+      <article class="res rv" style="--d:.12s"><div class="big"><small>+</small>30%</div><h3>no ticket médio</h3><p>Uma marca de moda feminina teve a estratégia e a experiência do cliente totalmente reformuladas, com ticket médio maior nas vendas online e na loja física.</p></article>
     </div>
     <p class="res-quote rv">Uma reunião com a Rachel <span class="script">transforma</span> a forma de pensar o seu negócio.</p>
   </div>
@@ -771,7 +776,7 @@ b, strong { font-weight: 600; }
 
       <div class="panels">
         <article class="panel show" id="p1" role="tabpanel" aria-labelledby="t1">
-          <div class="ph"><img src="assets/img/servicos-powerbrand.jpg" alt="Rachel Patrocínio de blazer azul-marinho com botões dourados, sorrindo" loading="lazy" style="object-position:50% 14%"></div>
+          <div class="ph"><img src="assets/img/servicos-rp54.jpg" alt="Rachel Patrocínio de terno de veludo azul-marinho, sentada em uma poltrona" loading="lazy"></div>
           <div class="pbody">
             <p class="tag">Metodologia autoral · Carro-chefe</p>
             <h3>Mentoria Power Brand</h3>
@@ -843,7 +848,7 @@ b, strong { font-weight: 600; }
         </article>
 
         <article class="panel" id="p6" role="tabpanel" aria-labelledby="t6" hidden>
-          <div class="ph"><img src="assets/img/treinamento2.jpg" alt="Rachel palestrando para um grupo de empresários" loading="lazy" style="object-position:50% 88%"></div>
+          <div class="ph"><img src="assets/img/palestras-rp63.jpg" alt="Rachel Patrocínio sentada, olhando o celular" loading="lazy"></div>
           <div class="pbody">
             <p class="tag">Para empresas e eventos</p>
             <h3>Palestras</h3>
@@ -1068,7 +1073,7 @@ b, strong { font-weight: 600; }
   var logos = document.getElementById('logos');
   logos.innerHTML = ids.map(function (n) { return '<div class="lg"><img src="assets/img/clientes-v3/m' + ('00' + n).slice(-3) + '.jpg" alt="" loading="lazy" width="300" height="150"></div>'; }).join('');
   var more = document.getElementById('moreLogos');
-  more.addEventListener('click', function () { var c = logos.classList.toggle('collapsed'); more.setAttribute('aria-expanded', !c); more.innerHTML = c ? 'Ver todas as ' + ids.length + ' marcas <span class="arr">↓</span>' : 'Mostrar menos <span class="arr">↑</span>'; if (c) logos.scrollIntoView({ block: 'start' }); });
+  more.addEventListener('click', function () { var c = logos.classList.toggle('collapsed'); more.setAttribute('aria-expanded', !c); more.innerHTML = c ? 'Veja mais marcas aqui <span class="arr">↓</span>' : 'Mostrar menos <span class="arr">↑</span>'; if (c) logos.scrollIntoView({ block: 'start' }); });
 
   // revelar ao rolar
   var els = document.querySelectorAll('.rv, .rv-img');
